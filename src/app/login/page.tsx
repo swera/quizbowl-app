@@ -11,7 +11,7 @@ export default function LoginPage() {
   async function login() {
     const { error } = await sb.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: "http://localhost:3000/dashboard" },
+      options: { emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback?next=/dashboard`, },
     });
     if (error) setMsg(error.message);
     else setMsg("Check your email for the login link.");

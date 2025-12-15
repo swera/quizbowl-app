@@ -10,13 +10,10 @@ export function supabaseServer() {
     {
       cookies: {
         getAll: () => cookieStore.getAll(),
-        setAll: (cookies) => {
-          cookies.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options);
-          });
+        setAll: (all) => {
+          all.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
         },
       },
     }
   );
 }
-
